@@ -24,12 +24,12 @@ file_prefix = "CarlosDeManuel"   # cover letters: CarlosDeManuel-CoverLetter-<Co
 [variants.data-analytics-engineer]
 file = "carlos-de-manuel-cv.pdf"
 headline = "Data & Analytics Engineer"
-summary = """Data & Analytics Engineer at a global automotive manufacturer. I own \
-the path from raw operational data to the products people use: Python pipelines \
-orchestrated with Prefect, Snowflake data models, and Power BI dashboards and \
-Streamlit apps on top, the apps deployed on AWS. Used across 20+\u00A0plants in \
-North America, APAC and EMEA, from top management to the shop floor."""
-experience = ["layer", "pipelines", "products", "platform"]
+summary = """Data & Analytics Engineer at a global automotive manufacturer. I build \
+the data platform behind decisions in 20+\u00A0plants across North America, APAC and \
+EMEA: Python pipelines on Prefect, Snowflake data models, and Power BI dashboards and \
+Streamlit apps on AWS, used from top management to the shop floor."""
+# Ordered by impact: outcomes first, scope and platform after.
+experience = ["retrobilling", "products", "pipelines", "layer", "platform"]
 projects = ["jmi", "shr"]
 skills = ["warehouse", "languages", "platform", "quality", "bi", "ai"]
 
@@ -47,13 +47,15 @@ layer = """Led the move from plant Excel trackers to one governed KPI layer in \
 Snowflake for **20+\u00A0plants** in three regions: aligned business owners and \
 developers on **130+\u00A0KPIs** and targets, and built the Streamlit app that \
 manages them, with dbt tests on its write-back."""
+retrobilling = """Automated customer retro-billing, cutting its manual work by \
+**~99%** while matching the manual figures in full."""
 pipelines = """Built Python ETL orchestrated with Prefect, including REST API \
 sources, and made stock loading **~90%\u00A0faster** at **~30%\u00A0lower cost** by \
 tuning its Snowflake queries and cutting idle time."""
-products = """Delivered Power BI dashboards and Streamlit apps for supply chain, \
-finance and quality, covering inventory days on hand, material consumption, part \
-quality and energy forecasting, on Snowflake models I designed and tuned."""
-platform = """Deployed the apps to production on AWS (EC2, S3, EFS) with Docker, \
+products = """Delivered Power BI dashboards and Streamlit apps used by \
+**100+ people**, from executives to plant managers and their teams, for supply \
+chain, finance and quality, on Snowflake models I designed and tuned."""
+platform ="""Deployed the apps to production on AWS (EC2, S3, EFS) with Docker, \
 CI/CD and Prometheus monitoring."""
 
 [[jobs]]
@@ -70,23 +72,26 @@ the basis of my BSc thesis."""
 
 # ---------------------------------------------------------------- projects ---
 # Figures: dbt counts from each project's target/manifest.json (26 Sep 2026);
-# 23 → 180 is the batching measurement recorded in JMI's ADR 0007.
+# 1 in 730 is JMI's ADR 0007; 0 € is its README (ADR 0005); the 707 m² typo is
+# SHR's ADR 0009. Each line leads with what the project does and found, then
+# the stack, like the cards on the site. (An old "23 → 180 a day" figure was
+# not in ADR 0007, which records a 20-request quota at ten postings each.)
 
 [projects.jmi]
 name = "Job Market Intelligence"
 url = "carlosdmv7.github.io/personal-portfolio/projects/job-market-intelligence"
 repo = "github.com/carlosdmv7/job-market-intelligence"
-text = """Reads EU data-job ads every day and ranks them against a CV: six free APIs, \
-LLM enrichment that went from **23\u00A0to\u00A0180** ads a day on the same free quota, dbt on \
-MotherDuck, Prefect Cloud, GitHub Actions CI and Streamlit."""
+text = """Ranks open EU data jobs by how much of each ad's stack a CV covers, at **0 €** \
+running cost. Dropped its first feature, visa sponsorship, when only **1 in 730** ads offered it. \
+LLM enrichment, dbt on MotherDuck, Prefect Cloud, GitHub Actions, Streamlit."""
 
 [projects.shr]
 name = "Spanish Housing Radar"
 url = "carlosdmv7.github.io/personal-portfolio/projects/spanish-housing-radar"
 repo = "github.com/carlosdmv7/spanish-housing-radar"
-text = """Finds under-priced flats in València by scoring every listing against its \
-neighbourhood: weekly scraping, dbt with **162 data tests**, Prefect Cloud, Docker, \
-GitHub Actions CI and Streamlit."""
+text = """Scores every flat in València against similar flats in its own barrio, and screens \
+out errors like a 707 m² one-bedroom once listed as the top deal. Weekly scraping, dbt with \
+**162 data tests**, Prefect Cloud, Docker, GitHub Actions, Streamlit."""
 
 # ------------------------------------------------------------------ skills ---
 
@@ -97,7 +102,7 @@ languages = ["Languages & APIs", "Python, SQL, Bash, Jinja, DAX, REST APIs"]
 platform = ["Platform & CI/CD", "AWS, Prefect, Airflow, GitHub Actions, Git, Azure DevOps, Docker, Make"]
 quality = ["Quality & monitoring", "pytest, Pydantic, ruff, mypy, Prometheus"]
 bi = ["BI & apps", "Power BI, Streamlit, Microsoft Fabric"]
-ai = ["AI & ML", "LLM APIs (Gemini, Azure OpenAI), LLM evaluation, scikit-learn, SHAP"]
+ai = ["AI & ML", "LLM APIs (Gemini, Azure AI Foundry), LLM evaluation, scikit-learn, SHAP"]
 
 # --------------------------------------------------------------- education ---
 

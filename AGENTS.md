@@ -56,10 +56,25 @@ chain, finance and quality, not production; he deploys the Streamlit apps on AWS
 himself, and Power BI does not run there. REST APIs are light at work: fine on
 the CV, kept off LinkedIn.
 
+Added by Carlos on 15 Nov 2026: at work he reaches OpenAI and other models
+through Azure AI Foundry (so the stack says that, not "OpenAI API"), and uses
+Fabric and Azure DevOps with Agile iterations. Airflow is coursework, not
+production: keep it in the stack, never in an experience bullet.
+
+Also from Carlos, 15 Nov 2026: he automated customer retro-billing at RESRG,
+**~99% less manual work** (labour/SG&A) with a **100% match** against the
+manual figures. The amounts involved are confidential: never write euros,
+"millions", customer names or any revenue or working-capital figure for it.
+
+Usage, also from Carlos on 15 Nov 2026: **100+ users** of his apps and Power
+BI dashboards, counted from Prometheus (apps) and Power BI usage, from
+executives to plant managers and the people who report to them. Don't call
+them all executives, and don't add "weekly" or "daily" unless he gives it.
+
 ## Before saying it is done
 
 ```bash
-python3 tools/contrast-check.py                              # must exit 0
+make brand-check                                             # must exit 0
 lychee --config lychee.toml './**/*.html' './*.md' './docs/**/*.md'
 .venv/bin/python tools/render-check.py --shots /tmp/shots    # must exit 0
 ```
