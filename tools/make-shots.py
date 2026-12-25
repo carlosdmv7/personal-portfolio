@@ -11,6 +11,9 @@ and ships at 1440px. A figure that sits beside the prose drops the bar and the
 side margins, so the content is as large as the narrower column allows, and
 ships at the crop's CSS width, about twice what it renders at.
 
+The card.webp files are for the home page: one complete chart each, with no
+half-shown neighbour, on the page's own background colour.
+
     .venv/bin/python tools/capture-app.py --out /tmp/shots
     python3 tools/make-shots.py --src /tmp/shots
 
@@ -33,10 +36,12 @@ SIDE = (64, 1376)  # the app's content column, a little of its margin kept
 # Every bottom edge is inside a band of plain background; re-check them after
 # a recapture, because the app's layout moves with its data.
 SHOTS: dict[str, tuple[str, tuple[int, int, int, int]]] = {
-    "jmi/home.webp": ("jmi-home", (0, 0, LEAD, 1100)),
+    "jmi/home.webp": ("jmi-home", (0, 0, LEAD, 1085)),
+    "jmi/card.webp": ("jmi-home", (60, 450, 830, 1008)),
     "jmi/my-fit.webp": ("jmi-my-fit", (SIDE[0], 510, SIDE[1], 1470)),
     "jmi/market-detail.webp": ("jmi-market-detail", (SIDE[0], 60, SIDE[1], 1420)),
-    "shr/home.webp": ("shr-home", (0, 0, LEAD, 1085)),
+    "shr/home.webp": ("shr-home", (0, 0, LEAD, 1090)),
+    "shr/card.webp": ("shr-home", (60, 426, 810, 1080)),
     "shr/opportunities.webp": ("shr-opportunities", (SIDE[0], 64, SIDE[1], 1125)),
 }
 
@@ -49,6 +54,9 @@ def main() -> None:
     args = ap.parse_args()
 
     for dst_name, (src_name, box) in SHOTS.items():
+        if not (args.src / f"{src_name}.png").exists():
+            print(f"{dst_name}  skipped: no {src_name}.png in {args.src}")
+            continue
         im = Image.open(args.src / f"{src_name}.png").convert("RGB")
         im = im.crop(tuple(v * SCALE for v in box))
         width = box[2] - box[0]

@@ -49,7 +49,7 @@ CARDS = {
         "sub": "An Opportunity Score built from the z-score of €/m² against a local "
                "benchmark that trusts each barrio only as far as its data earns — an "
                "empirical-Bayes blend of barrio and district.",
-        "chips": ["19 DBT MODELS", "162 DATA TESTS", "3 SOURCES", "6 APP PAGES"],
+        "chips": ["19 DBT MODELS", "177 DATA TESTS", "3 SOURCES", "6 APP PAGES"],
     },
 }
 
