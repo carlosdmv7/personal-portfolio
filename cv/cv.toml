@@ -98,7 +98,7 @@ out errors like a 707 m² one-bedroom once listed as the top deal. Weekly scrapi
 [skills]
 # Same six groups, order and tools as the site's Tech stack section.
 warehouse = ["Data modelling & warehousing", "Snowflake, dbt, DuckDB, dimensional modelling (Kimball)"]
-languages = ["Languages & APIs", "Python, SQL, Bash, Jinja, DAX, REST APIs"]
+languages = ["Languages & APIs", "Python, SQL, T-SQL, Bash, Jinja, DAX, REST APIs"]
 platform = ["Platform & CI/CD", "AWS, Prefect, Airflow, GitHub Actions, Git, Azure DevOps, Docker, Make"]
 quality = ["Quality & monitoring", "pytest, Pydantic, ruff, mypy, Prometheus"]
 bi = ["BI & apps", "Power BI, Streamlit, Microsoft Fabric"]

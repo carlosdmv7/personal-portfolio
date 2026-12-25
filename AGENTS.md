@@ -69,6 +69,10 @@ through Azure AI Foundry (so the stack says that, not "OpenAI API"), and uses
 Fabric and Azure DevOps with Agile iterations. Airflow is coursework, not
 production: keep it in the stack, never in an experience bullet.
 
+Added by Carlos on 25 Dec 2026: he uses DAX, Git and T-SQL at RESRG, so the
+stack marks them as used at work. Power Market Lens stays off the CV for now;
+it is on the site only.
+
 Also from Carlos, 15 Nov 2026: he automated customer retro-billing at RESRG,
 **~99% less manual work** (labour/SG&A) with a **100% match** against the
 manual figures. The amounts involved are confidential: never write euros,
