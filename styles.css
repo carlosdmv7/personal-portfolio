@@ -158,14 +158,14 @@ a { color: inherit; }
 }
 
 section {
-    padding: 6rem 0;
+    padding: 5rem 0;
     position: relative;
 }
 section + section { border-top: 1px solid var(--border); }
 
 .section-head {
     max-width: 720px;
-    margin-bottom: 3.25rem;
+    margin-bottom: 2.5rem;
 }
 
 /* Section labels carry real information (a count, a date range, a location) —
@@ -217,6 +217,9 @@ section + section { border-top: 1px solid var(--border); }
     flex-shrink: 0;
 }
 .icon-lg { width: 24px; height: 24px; }
+/* Logos are filled shapes. .icon beats the svg's own fill/stroke attributes, so
+   without this LinkedIn and GitHub draw as hollow outlines. */
+.icon-brand { fill: currentColor; stroke: none; }
 
 /* ---------- Navigation (petrol band, sand text — 7.3:1) ---------- */
 .navbar {
@@ -261,7 +264,8 @@ section + section { border-top: 1px solid var(--border); }
     transition: color 0.2s, border-color 0.2s;
     border-bottom: 1px solid transparent;
 }
-.nav-links a:hover { border-bottom-color: var(--amber-500); }
+.nav-links a:hover,
+.nav-links a[aria-current] { border-bottom-color: var(--amber-500); }
 .nav-cta {
     padding: 0.45rem 1rem;
     border: 1px solid var(--teal-200) !important;
@@ -397,15 +401,6 @@ section + section { border-top: 1px solid var(--border); }
     color: var(--ink);
 }
 .hero-title .accent { color: var(--teal-700); }
-.hero-role {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: clamp(0.92rem, 2.2vw, 1.1rem);
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    color: var(--ink-muted);
-    margin-top: 0.9rem;
-}
 .hero-desc {
     font-size: clamp(1rem, 2vw, 1.15rem);
     color: var(--ink-muted);
@@ -532,9 +527,7 @@ section + .freshness,
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
 }
-.card:hover { border-color: var(--teal-500); transform: translateY(-3px); box-shadow: var(--shadow); }
 
 /* ---------- Experience ---------- */
 .timeline { max-width: 860px; }
@@ -618,75 +611,35 @@ section + .freshness,
 .tag.accent { color: var(--teal-700); border-color: var(--teal-500); background: var(--teal-050); }
 
 /* ---------- Projects ---------- */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
-}
+/* One project per row: the app itself beside its story. Three side by side
+   would squeeze each story into a 330px column. */
+.projects-list { display: grid; gap: 1.5rem; }
 .project {
-    display: flex;
-    flex-direction: column;
-    padding: 1.7rem;
+    display: grid;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
 }
-.project:hover { border-color: var(--teal-500); transform: translateY(-4px); box-shadow: var(--shadow); }
-.project.featured { border-color: var(--teal-500); }
-
-.project-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 1.1rem; }
-.project-mark {
-    width: 42px; height: 42px;
-    border-radius: 10px;
-    display: grid; place-items: center;
-    background: var(--teal-050);
-    color: var(--teal-700);
-    border: 1px solid var(--teal-500);
-    flex-shrink: 0;
+.project-copy { padding: 1.7rem; display: flex; flex-direction: column; min-width: 0; }
+.project-shot {
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: var(--surface);   /* the apps' own background, so the crop has no edge */
+    border-bottom: 1px solid var(--border);
 }
-.project-badge {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 0.28rem 0.6rem;
-    border-radius: 20px;
-    background: var(--surface);
-    color: var(--ink-muted-2);
-    border: 1px solid var(--border);
+.project-shot img { width: 100%; height: auto; }
+@media (min-width: 900px) {
+    .project { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .project-shot { border-bottom: 0; border-right: 1px solid var(--border); }
+    .project-copy { padding: 2rem 2.1rem; }
 }
 
-.project h3 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
-.project-desc { color: var(--ink-muted-2); line-height: 1.68; margin-bottom: 1.2rem; flex-grow: 1; }
-.project-desc strong { color: var(--ink); font-weight: 600; }
-/* Why the project exists, kept visually distinct from what it does. The card
-   is a flex column, so whichever paragraph comes last absorbs the slack. */
-.project-desc:has(+ .project-note) { flex-grow: 0; margin-bottom: 0.8rem; }
-.project-note {
-    padding-left: 0.8rem;
-    border-left: 2px solid var(--border);
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--ink-muted-2);
-    margin-bottom: 1.2rem;
-    flex-grow: 1;
-}
-.project .tags { margin-bottom: 1.25rem; }
-
-.project-impact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    padding: 1rem 1.1rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    margin-bottom: 1.25rem;
-}
+.project h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; word-spacing: 0.06em; line-height: 1.25; margin-bottom: 0.35rem; }
 /* The card reads question → problem → what it does → what it found, so a
    non-technical reader gets the point before any tool is named. */
-.project-q { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; line-height: 1.4; color: var(--teal-700); margin-bottom: 1.1rem; }
+.project-q { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; line-height: 1.4; word-spacing: 0.14em; color: var(--teal-700); margin-bottom: 1.1rem; }
 .project-story { display: grid; gap: 0.85rem; margin-bottom: 1.3rem; flex-grow: 1; }
 .project-story dt {
     font-family: var(--font-mono);
@@ -720,10 +673,6 @@ section + .freshness,
 .case-brief { margin: -1rem 0 3rem; gap: 1.5rem; }
 .case-brief dd { font-size: 1rem; }
 @media (min-width: 820px) { .case-brief { grid-template-columns: repeat(3, 1fr); } }
-
-.impact-stat { min-width: 0; }
-.impact-num { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--ink); line-height: 1.1; letter-spacing: -0.02em; }
-.impact-label { display: block; margin-top: 0.3rem; font-size: 0.73rem; color: var(--ink-muted); line-height: 1.35; }
 
 .project-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: auto; }
 .plink {
@@ -827,46 +776,6 @@ section + .freshness,
     background: var(--teal-500);
 }
 .decision-list li > strong:first-child { display: block; color: var(--ink); margin-bottom: 0.15rem; }
-
-/* Fixed 3-up so a 4- or 6-stat block never leaves an orphan on its own row */
-.results-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.9rem;
-    margin-bottom: 1.4rem;
-}
-.result {
-    padding: 1.3rem 1rem;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    text-align: center;
-}
-.result-num { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--ink); line-height: 1.1; letter-spacing: -0.025em; }
-.result-label { display: block; margin-top: 0.45rem; font-size: 0.78rem; color: var(--ink-muted); line-height: 1.4; }
-
-.callout {
-    padding: 1.2rem 1.35rem;
-    background: var(--teal-050);
-    border: 1px solid var(--teal-500);
-    border-left: 3px solid var(--teal-700);
-    border-radius: var(--radius-sm);
-    color: var(--ink-muted-2);
-    line-height: 1.72;
-}
-.callout strong { color: var(--ink); }
-
-/* Dated "current state" disclosure — keeps claims from going stale silently */
-.honest-note {
-    padding: 1rem 1.2rem;
-    background: var(--rust-050);
-    border-left: 3px solid var(--rust-700);
-    border-radius: var(--radius-sm);
-    color: var(--ink-muted-2) !important;
-    font-size: 0.95rem;
-    max-width: 72ch;
-}
-.honest-note strong { color: var(--ink); }
 
 /* Says once, at the top of a case study, that the live numbers live in the app.
    The page then carries only figures that settled a decision, which do not go
@@ -1026,16 +935,6 @@ section + .freshness,
 /* ---------- About ---------- */
 /* The photo moved to the hero; About is text only. */
 .about-wrap { max-width: 860px; }
-.about-photo {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-}
-.about-photo img { width: 100%; height: 100%; object-fit: cover; }
 .about-body p { color: var(--ink-muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.2rem; }
 .about-body strong { color: var(--ink); font-weight: 600; }
 .about-facts {
@@ -1085,26 +984,31 @@ section + .freshness,
     fill: none; stroke: var(--teal-700); stroke-width: 1.8;
     stroke-linecap: round; stroke-linejoin: round;
 }
-.stack-row .dot-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-500); flex-shrink: 0; margin: 0 7px; }
 .stack-row span { font-size: 0.88rem; color: var(--ink); line-height: 1.3; }
-.stack-row .lvl { margin-left: auto; font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-muted); letter-spacing: 0.03em; }
+/* Which tools are used at work. The mark has a text equivalent in the HTML. */
+.stack-row.at-work > span { font-weight: 600; }
+.stack-row.at-work::after,
+.work-dot { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal-500); flex-shrink: 0; }
+/* in the card's padding, so the mark never makes a tool name wrap */
+.stack-row.at-work { position: relative; }
+.stack-row.at-work::after { position: absolute; right: -0.55rem; top: calc(50% - 3px); }
+.work-dot { display: inline-block; margin-right: 0.55rem; vertical-align: 0.1em; }
 
 /* ---------- Process ---------- */
+.process-title { font-family: var(--font-display); font-size: 1.28rem; font-weight: 700; letter-spacing: -0.015em; margin: 3rem 0 1.4rem; }
 .process-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.2rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
 }
-.process-card { padding: 1.45rem; }
-.process-card .icon { color: var(--teal-700); margin-bottom: 0.85rem; }
-.process-card h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: -0.01em; word-spacing: 0.08em; }
-.process-card p { color: var(--ink-muted-2); font-size: 0.89rem; line-height: 1.6; }
+.process-card { padding-top: 1.2rem; border-top: 2px solid var(--teal-500); }
+.process-card .icon { color: var(--teal-700); margin-bottom: 0.7rem; }
+.process-card h4 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: -0.01em; word-spacing: 0.08em; }
+.process-card p { color: var(--ink-muted-2); font-size: 0.92rem; line-height: 1.6; }
 /* Each principle carries one piece of evidence, so it reads as a claim
    that can be checked rather than a slogan. */
 .process-card .process-proof {
-    margin-top: 0.8rem;
-    padding-top: 0.7rem;
-    border-top: 1px solid var(--border);
+    margin-top: 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.74rem;
     line-height: 1.5;
@@ -1133,32 +1037,6 @@ section + .freshness,
 .edu-achievement p { color: var(--ink-muted-2); margin-bottom: 0.3rem; }
 .edu-achievement p:last-child { margin-bottom: 0; }
 .edu-achievement strong { color: var(--ink); }
-
-/* ---------- Certifications ---------- */
-.cert-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.2rem;
-}
-.cert-card { padding: 1.5rem; }
-.cert-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
-.cert-mark { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; background: var(--teal-050); color: var(--teal-700); border: 1px solid var(--teal-500); flex-shrink: 0; }
-.cert-date { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
-.cert-status {
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 0.24rem 0.58rem;
-    border-radius: 20px;
-    background: var(--rust-050);
-    color: var(--rust-700);
-    border: 1px solid var(--rust-500);
-    white-space: nowrap;
-}
-.cert-card h3 { font-family: var(--font-display); font-size: 1.03rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.4rem; letter-spacing: -0.015em; }
-.cert-issuer { color: var(--teal-700); font-size: 0.88rem; margin-bottom: 0.85rem; }
-.cert-card .tags { margin-top: 0.85rem; }
 
 /* ---------- Contact ---------- */
 .contact { text-align: center; }
@@ -1208,8 +1086,6 @@ section + .freshness,
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-}
 @media (max-width: 768px) {
     section { padding: 4.25rem 0; }
     .case-page { padding: 7rem 0 3.5rem; }
@@ -1224,7 +1100,6 @@ section + .freshness,
     .hero-buttons { width: 100%; }
     .hero-buttons .btn { flex: 1 1 auto; justify-content: center; min-width: 150px; }
     .edu-item { grid-template-columns: 1fr; gap: 0.5rem; }
-    .results-grid { grid-template-columns: repeat(2, 1fr); }
     .arch-flow { flex-direction: column; min-width: 0; }
     .arch-stage-label { text-align: left; }
     .arch-arrow { padding-top: 0; align-self: center; transform: rotate(90deg); }
@@ -1235,27 +1110,23 @@ section + .freshness,
 @media (max-width: 480px) {
     .container { padding: 0 1.15rem; }
     .logo .muted { display: none; }
+    .status-badge { font-size: 0.64rem; letter-spacing: 0.01em; padding: 0.4rem 0.75rem; }
     .stack-card { padding: 0.9rem 0.85rem; }
     .stack-list { gap: 0.45rem; }
     .stack-row span { font-size: 0.84rem; }
-    .results-grid { grid-template-columns: repeat(2, 1fr); }
     .footer .container { flex-direction: column; text-align: center; }
     .footer-links { justify-content: center; }
-    .project-impact { gap: 1rem; }
 }
 /* 360px floor: nothing may overflow horizontally at the narrowest phones */
 @media (max-width: 380px) {
     .container { padding: 0 0.95rem; }
     section { padding: 3.5rem 0; }
     .hero { padding: 5.5rem 0 3rem; }
-    .results-grid { grid-template-columns: 1fr; }
-    .project-badge { font-size: 0.6rem; }
     .project { padding: 1.25rem; }
-    .stack-card, .cert-card, .process-card { padding: 1.2rem; }
-    .project-impact { flex-direction: column; gap: 0.85rem; }
+    .stack-card { padding: 1.2rem; }
     .hero-buttons .btn, .contact-actions .btn, .case-foot .btn { width: 100%; }
     .plink { flex: 1 1 100%; justify-content: center; }
-    .status-badge { font-size: 0.64rem; letter-spacing: 0.03em; }
+    .status-badge { font-size: 0.6rem; letter-spacing: 0; }
     .exp-item { padding-left: 1.4rem; }
     .code pre { padding: 0.8rem; }
     .code code { font-size: 0.72rem; }
@@ -1263,6 +1134,16 @@ section + .freshness,
     .breadcrumb { font-size: 0.7rem; }
     .freshness-inline { padding: 1.1rem; }
     .fresh-cell dd { font-size: 0.85rem; }
+}
+
+/* ---------- Print ---------- */
+/* Reveal hides what has not been scrolled to, which printed as blank pages. */
+@media print {
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+    .navbar { position: static; }
+    .bg-grid, .exp-more, .skip-link { display: none; }
+    .exp-body { display: block; }
+    .project, .stack-card, .exp-point { break-inside: avoid; }
 }
 
 /* ---------- Reduced motion ---------- */
@@ -1275,5 +1156,5 @@ section + .freshness,
     }
     html { scroll-behavior: auto; }
     [data-reveal] { opacity: 1; transform: none; }
-    .btn:hover, .card:hover, .project:hover, .plink:hover { transform: none; }
+    .btn:hover, .plink:hover { transform: none; }
 }

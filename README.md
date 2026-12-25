@@ -22,7 +22,7 @@ docs/freshness-contract.md                   status.json schema + CI snippet
 lychee.toml                                  link-checker config (what's excluded, and why)
 .github/workflows/link-check.yml             fails the build on any 4xx link
 .github/workflows/brand.yml                  fails on contrast violations or token drift
-images/jmi/                                  app screenshots for the JMI case study
+images/{jmi,pml,shr}/                        app screenshots: case studies and home page cards
 tools/make-og-images.py                      regenerates the 1200x630 og cards
 tools/make-icons.py                          regenerates favicon/apple-touch PNGs
 tools/make-shots.py                          downscales the app screenshots (JMI, Housing Radar)
@@ -38,15 +38,22 @@ dbt model and test counts come from each project's `target/manifest.json`; the
 IND sponsor count is the row count of that project's seed CSV. If a number
 changes, re-read the manifest — don't estimate.
 
-Current values (verified 19 Sep 2026; Spanish Housing Radar re-verified 25 Sep 2026):
+Current values (Job Market Intelligence verified 19 Sep 2026; the other two 25 Dec 2026):
 
-| | Job Market Intelligence | Spanish Housing Radar |
-|---|---|---|
-| dbt models | 9 (+1 seed) | 19 (+3 seeds) |
-| dbt data tests | 53 | 162 |
-| sources | 5 job-board APIs | 3 (Idealista, INE price index, INE income) |
-| app pages | 7 Streamlit pages | 6 Streamlit pages |
-| other | 12,797 IND recognised sponsors | — |
+| | Job Market Intelligence | Spanish Housing Radar | Power Market Lens |
+|---|---|---|---|
+| dbt models | 9 (+1 seed) | 19 (+3 seeds) | 21 (+9 seeds) |
+| dbt data tests | 53 | 177 | 216 (+10 unit tests) |
+| sources | 5 job-board APIs | 3 (Idealista, INE price index, INE income) | ENTSO-E, Eurostat |
+| app pages | 7 Streamlit pages | 6 Streamlit pages | 3 Streamlit pages |
+| other | 12,797 IND recognised sponsors | — | 12 bidding zones, from January 2024 |
+
+Power Market Lens is on the home page only. Its case study waits for the price
+forecast (that project's roadmap), and its card has no live line because it
+publishes no `status.json` yet. It has no "Live app" link either: on 25 Dec
+2026 the app answered every visitor with "The data is temporarily unavailable".
+Link it once it loads; `wake-apps.yml` then keeps it awake. The prices its card quotes (22 Sep 2026, Spain)
+were re-read from `power_prod.marts.fct_day_ahead_price_hourly` on 25 Dec 2026.
 
 The Job Market Intelligence case study also quotes warehouse figures — open
 roles per market, how much of the corpus the LLM has read — which move with
@@ -157,6 +164,10 @@ same way:
 .venv/bin/python tools/make-shots.py --src ~/projects/spanish-housing-radar/docs/img \
     --out images/shr --only home opportunities
 ```
+
+`images/pml/card.webp` is cut from that repo's `docs/img/spain.png`: the price
+and generation charts for 10–12 Nov 2026, stacked, with the note between them
+left out.
 
 ## The CV
 

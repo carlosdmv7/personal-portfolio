@@ -12,16 +12,21 @@ function toggleExp(btn) {
 document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.classList.remove('no-js');
 
-    // Smooth scroll for in-page anchors
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            if (href.length > 1) {
-                const target = document.querySelector(href);
-                if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-            }
-        });
-    });
+    // Mark the section being read in the nav. Scrolling itself is CSS
+    // (scroll-behavior), so links keep the URL hash and keyboard focus.
+    const links = new Map([...document.querySelectorAll('.nav-links a[href^="#"]')]
+        .map(a => [a.getAttribute('href').slice(1), a]));
+    if (links.size && 'IntersectionObserver' in window) {
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach(({ target, isIntersecting }) => {
+                const link = links.get(target.id);
+                if (!link) return;
+                if (isIntersecting) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+        }, { rootMargin: '-45% 0px -54% 0px' });   // a line across mid-screen
+        document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+    }
 
     // Navbar background on scroll
     const navbar = document.querySelector('.navbar');
