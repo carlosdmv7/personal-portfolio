@@ -40,9 +40,9 @@ SHOTS: dict[str, tuple[str, tuple[int, int, int, int]]] = {
     "jmi/card.webp": ("jmi-home", (60, 450, 830, 1008)),
     "jmi/my-fit.webp": ("jmi-my-fit", (SIDE[0], 510, SIDE[1], 1470)),
     "jmi/market-detail.webp": ("jmi-market-detail", (SIDE[0], 60, SIDE[1], 1420)),
-    "shr/home.webp": ("shr-home", (0, 0, LEAD, 1090)),
-    "shr/card.webp": ("shr-home", (60, 426, 810, 1080)),
-    "shr/opportunities.webp": ("shr-opportunities", (SIDE[0], 64, SIDE[1], 1125)),
+    "shr/home.webp": ("shr-home", (0, 0, LEAD, 782)),
+    "shr/card.webp": ("shr-home", (8, 249, 770, 780)),  # four listings, no map: it needs a credit
+    "shr/buy-or-rent.webp": ("shr-buy-or-rent", (0, 0, 1088, 582)),
 }
 
 

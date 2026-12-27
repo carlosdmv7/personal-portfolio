@@ -38,14 +38,14 @@ dbt model and test counts come from each project's `target/manifest.json`; the
 IND sponsor count is the row count of that project's seed CSV. If a number
 changes, re-read the manifest — don't estimate.
 
-Current values (Job Market Intelligence verified 19 Sep 2026; the other two 25 Dec 2026):
+Current values (Job Market Intelligence verified 19 Sep 2026; Power Market Lens 25 Dec 2026, Spanish Housing Radar 27 Dec 2026):
 
 | | Job Market Intelligence | Spanish Housing Radar | Power Market Lens |
 |---|---|---|---|
-| dbt models | 9 (+1 seed) | 19 (+3 seeds) | 21 (+9 seeds) |
-| dbt data tests | 53 | 177 | 216 (+10 unit tests) |
-| sources | 5 job-board APIs | 3 (Idealista, INE price index, INE income) | ENTSO-E, Eurostat |
-| app pages | 7 Streamlit pages | 6 Streamlit pages | 3 Streamlit pages |
+| dbt models | 9 (+1 seed) | 21 (+5 seeds) | 21 (+9 seeds) |
+| dbt data tests | 53 | 212 | 216 (+10 unit tests) |
+| sources | 5 job-board APIs | 4 (Idealista, INE price index, INE income, ministry appraisals) | ENTSO-E, Eurostat |
+| app pages | 7 Streamlit pages | 5 web app pages (Next.js) | 3 Streamlit pages |
 | other | 12,797 IND recognised sponsors | — | 12 bidding zones, from January 2024 |
 
 Power Market Lens is on the home page only. Its case study waits for the price
@@ -157,12 +157,11 @@ Netherlands visa page into Market Detail, `visa-sponsorship.png` stopped
 existing and the case study had to move with it. If a screen disappears
 upstream, this list is where it shows up.
 
-Spanish Housing Radar's two screens come from that repo's automated capture the
-same way:
+Spanish Housing Radar's screens are captured from its live web app:
 
 ```bash
-.venv/bin/python tools/make-shots.py --src ~/projects/spanish-housing-radar/docs/img \
-    --out images/shr --only home opportunities
+.venv/bin/python tools/capture-app.py --out /tmp/shots --only shr
+.venv/bin/python tools/make-shots.py --src /tmp/shots
 ```
 
 `images/pml/card.webp` is cut from that repo's `docs/img/spain.png`: the price
