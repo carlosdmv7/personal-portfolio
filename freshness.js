@@ -99,12 +99,11 @@
         const bump = (s) => { if (s && (worst === null || rank(s) > rank(worst))) worst = s; };
 
         if (typeof d.last_ingest_at === 'string') {
+            // The age sets the dot even on a row that does not print it.
+            const hours = Number(row.dataset.freshHours);
+            bump(ageState(d.last_ingest_at, hours > 0 ? hours * 3600 * 1000 : FRESH_MS));
             const rel = ago(d.last_ingest_at);
-            if (rel && setCell(row, 'last_ingest', rel, absolute(d.last_ingest_at))) {
-                updated++;
-                const hours = Number(row.dataset.freshHours);
-                bump(ageState(d.last_ingest_at, hours > 0 ? hours * 3600 * 1000 : FRESH_MS));
-            }
+            if (rel && setCell(row, 'last_ingest', rel, absolute(d.last_ingest_at))) updated++;
         }
 
         if (Number.isFinite(d.rows_in_warehouse) && setCell(row, 'rows', nf.format(d.rows_in_warehouse))) {
@@ -130,7 +129,7 @@
         if (typeof d.last_run_conclusion === 'string' && d.last_run_conclusion) {
             const ok = d.last_run_conclusion === 'success';
             const when = ago(d.generated_at);
-            const text = ok ? 'passed' : d.last_run_conclusion;
+            const text = ok ? 'passed' : d.last_run_conclusion === 'failure' ? 'failed' : d.last_run_conclusion;
             if (setCell(row, 'last_ci', when ? `${text} · ${when}` : text, absolute(d.generated_at))) {
                 updated++;
             }
