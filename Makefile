@@ -1,6 +1,7 @@
 # Shortcuts for the jobs this repo actually repeats. Each one is a single
 # script in tools/; this file only saves typing their paths.
 #
+#   make site    rebuild index.html from content/site.toml and cv/cv.toml
 #   make cv      regenerate the CV from cv/cv.toml (fails on 2 pages or ATS issues)
 #                COMPANY=Booking also files it in ~/applications/<date>-booking/
 #   make check   everything to run before opening a PR
@@ -19,17 +20,24 @@ PY := .venv/bin/python
 BRAND_REF := git+https://github.com/carlosdmv7/brand@c3973c4a16bbbe57905ccc7d83a6cb94378b3bba
 BRAND := uvx --from "$(BRAND_REF)" brand
 
-.PHONY: setup cv check brand brand-check og letter
+.PHONY: setup site site-check cv check brand brand-check og letter
 
 setup:
 	python3 -m venv .venv
 	.venv/bin/pip install pillow jinja2 playwright pypdf "brand @ $(BRAND_REF)"
 	.venv/bin/playwright install chromium
 
+site:
+	$(PY) tools/make-site.py
+
+# Fails when index.html was edited by hand or not rebuilt. CI runs it too.
+site-check:
+	$(PY) tools/make-site.py --check
+
 cv:
 	$(PY) tools/make-cv.py $(if $(COMPANY),--company "$(COMPANY)")
 
-check: brand-check
+check: brand-check site-check
 	$(PY) tools/render-check.py
 
 # Every colour pair against WCAG AA, and styles.css against the brand. CI runs

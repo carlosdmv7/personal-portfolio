@@ -1,14 +1,6 @@
 /* Shared behaviour for the portfolio. Everything here is progressive
    enhancement — the site is fully readable and navigable with JS disabled. */
 
-// Experience accordion. The panels are open by default in CSS when JS is
-// unavailable (see .no-js in styles.css), so nothing is hidden without a toggle.
-function toggleExp(btn) {
-    const item = btn.closest('.exp-item');
-    const open = item.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.classList.remove('no-js');
 

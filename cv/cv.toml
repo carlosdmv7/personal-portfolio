@@ -24,14 +24,14 @@ file_prefix = "CarlosDeManuel"   # cover letters: CarlosDeManuel-CoverLetter-<Co
 [variants.data-analytics-engineer]
 file = "carlos-de-manuel-cv.pdf"
 headline = "Data & Analytics Engineer"
-summary = """Data & Analytics Engineer at a global automotive manufacturer. I build \
-the data platform behind decisions in 20+\u00A0plants across North America, APAC and \
-EMEA: Python pipelines on Prefect, Snowflake data models, and Power BI dashboards and \
-Streamlit apps on AWS, used from top management to the shop floor."""
+summary = """Data & Analytics Engineer at a global automotive manufacturer. I turn manual \
+processes into data products and AI apps, end to end: Python pipelines on Prefect, Snowflake \
+models, and Power BI dashboards and Streamlit apps on AWS, used in 20+\u00A0plants across \
+North America, APAC and EMEA."""
 # Ordered by impact: outcomes first, scope and platform after.
-experience = ["retrobilling", "products", "pipelines", "layer", "platform"]
+experience = ["documents", "products", "pipelines", "layer", "platform", "retrobilling"]
 projects = ["jmi", "shr"]
-skills = ["warehouse", "languages", "platform", "quality", "bi", "ai"]
+skills = ["warehouse", "languages", "platform", "ai", "bi", "quality"]
 
 # -------------------------------------------------------------- experience ---
 
@@ -43,19 +43,22 @@ where = "Liria, Spain (hybrid)"
 dates = "Jan 2025 – Present"
 
 [jobs.bullets]
-layer = """Led the move from plant Excel trackers to one governed KPI layer in \
-Snowflake for **20+\u00A0plants** in three regions: aligned business owners and \
-developers on **130+\u00A0KPIs** and targets, and built the Streamlit app that \
-manages them, with dbt tests on its write-back."""
+documents = """Designed and built an AI app that extracts and checks data from business \
+documents of 10+ types: **100,000+ in three months**, with GPT models on Azure AI Foundry, \
+SQS and Prefect queues by priority. It replaced manual typing and made the data searchable."""
+layer = """Led the move from plant Excel trackers to one governed KPI layer in Snowflake: \
+**130+\u00A0KPIs** agreed with business owners in **20+\u00A0plants**, managed in a Streamlit app \
+I built, with dbt tests on its write-back."""
 retrobilling = """Automated customer retro-billing, cutting its manual work by \
 **~99%** while matching the manual figures in full."""
 pipelines = """Built Python ETL orchestrated with Prefect, including REST API \
 sources, and made stock loading **~90%\u00A0faster** at **~30%\u00A0lower cost** by \
 tuning its Snowflake queries and cutting idle time."""
 products = """Delivered Power BI dashboards and Streamlit apps used by \
-**100+ people**, from executives to plant managers and their teams, for supply \
-chain, finance and quality, on Snowflake models I designed and tuned."""
-platform ="""Deployed the apps to production on AWS (EC2, S3, EFS) with Docker, \
+**100+ people**, from executives to plant managers and their teams, across \
+supply chain, finance, purchasing, quality, operations, HR and EHS, on Snowflake models I \
+designed and tuned."""
+platform ="""Deployed the apps to production on AWS (EC2, S3, EFS, SQS) with Docker, \
 CI/CD and Prometheus monitoring."""
 
 [[jobs]]
@@ -71,7 +74,7 @@ framework = """Built a Python framework to audit healthcare ML models against \
 the basis of my BSc thesis."""
 
 # ---------------------------------------------------------------- projects ---
-# Figures: dbt counts from each project's target/manifest.json (JMI 26 Sep, SHR 19 Dec 2026);
+# Figures: dbt counts from each project's target/manifest.json (JMI 26 Sep, SHR 27 Dec 2026);
 # 1 in 730 is JMI's ADR 0007; 0 € is its README (ADR 0005); the 707 m² typo is
 # SHR's ADR 0009. Each line leads with what the project does and found, then
 # the stack, like the cards on the site. (An old "23 → 180 a day" figure was
@@ -83,7 +86,7 @@ url = "carlosdmv7.github.io/personal-portfolio/projects/job-market-intelligence"
 repo = "github.com/carlosdmv7/job-market-intelligence"
 text = """Ranks open EU data jobs by how much of each ad's stack a CV covers, at **0 €** \
 running cost. Dropped its first feature, visa sponsorship, when only **1 in 730** ads offered it. \
-LLM enrichment, dbt on MotherDuck, Prefect Cloud, GitHub Actions, Streamlit."""
+LLM enrichment, dbt, MotherDuck, Prefect, Streamlit."""
 
 [projects.shr]
 name = "Spanish Housing Radar"
@@ -91,18 +94,88 @@ url = "carlosdmv7.github.io/personal-portfolio/projects/spanish-housing-radar"
 repo = "github.com/carlosdmv7/spanish-housing-radar"
 text = """Scores homes in and around València against similar ones nearby, and screens \
 out errors like a 707 m² one-bedroom once listed as the top deal. Weekly scraping, dbt with \
-**177 data tests**, Prefect Cloud, Docker, GitHub Actions, Streamlit."""
+**200+ data tests**, Prefect, Docker, Next.js."""
 
 # ------------------------------------------------------------------ skills ---
+# One list for the CV and the site's Tech stack section.
+#   name   what the site shows        icon  a file in images/, or a glyph in content/icons.toml
+#   work   true = used at RESRG       cv    the CV's wording when it differs; false = site only
+# LightGBM is site only because its project, Power Market Lens, is not on the CV.
 
-[skills]
-# Same six groups, order and tools as the site's Tech stack section.
-warehouse = ["Data modelling & warehousing", "Snowflake, dbt, DuckDB, dimensional modelling (Kimball)"]
-languages = ["Languages & APIs", "Python, SQL, T-SQL, Bash, Jinja, DAX, REST APIs"]
-platform = ["Platform & CI/CD", "AWS, Prefect, Airflow, GitHub Actions, Git, Azure DevOps, Docker, Make"]
-quality = ["Quality & monitoring", "pytest, Pydantic, ruff, mypy, Prometheus"]
-bi = ["BI & apps", "Power BI, Streamlit, Microsoft Fabric"]
-ai = ["AI & ML", "LLM APIs (Gemini, Azure AI Foundry), LLM evaluation, scikit-learn, SHAP"]
+[skills.warehouse]
+label = "Data modelling & warehousing"
+short = "Warehouse"
+icon = "database"
+tools = [
+    { name = "Snowflake", icon = "snowflake.svg", work = true },
+    { name = "dbt", icon = "dbt.svg", work = true },
+    { name = "DuckDB", icon = "duckdb.svg" },
+    { name = "Kimball", icon = "star-schema", cv = "dimensional modelling (Kimball)" },
+]
+
+[skills.languages]
+label = "Languages & APIs"
+short = "Languages"
+icon = "code"
+tools = [
+    { name = "Python", icon = "python.svg", work = true },
+    { name = "SQL, T-SQL", icon = "sql.svg", work = true },
+    { name = "DAX", icon = "sigma", work = true },
+    { name = "REST APIs", icon = "arrows", work = true },
+    { name = "Bash", icon = "bash.svg" },
+    { name = "Jinja", icon = "jinja.svg" },
+]
+
+[skills.platform]
+label = "Platform & CI/CD"
+short = "Platform"
+icon = "branch"
+tools = [
+    { name = "AWS", icon = "aws.svg", work = true },
+    { name = "Prefect", icon = "prefect.svg", work = true },
+    { name = "Docker", icon = "docker.svg", work = true },
+    { name = "Azure DevOps", icon = "azure.svg", work = true },
+    { name = "Git", icon = "git.svg", work = true },
+    { name = "GitHub Actions", icon = "githubactions.svg" },
+    { name = "Airflow", icon = "airflow.svg" },
+    { name = "Make", icon = "terminal" },
+]
+
+[skills.ai]
+label = "AI & ML"
+short = "AI & ML"
+icon = "chip"
+tools = [
+    { name = "Azure AI Foundry", icon = "azure.svg", work = true, cv = "GPT models on Azure AI Foundry" },
+    { name = "Gemini API", icon = "gemini.svg" },
+    { name = "Coding agents", icon = "agents", cv = "coding agents (Claude Code)" },
+    { name = "LLM evals", icon = "checklist", cv = "LLM evaluation" },
+    { name = "scikit-learn", icon = "scikitlearn.svg" },
+    { name = "LightGBM", icon = "tree", cv = false },
+    { name = "SHAP", icon = "bars" },
+]
+
+[skills.bi]
+label = "BI & apps"
+short = "BI & apps"
+icon = "columns"
+tools = [
+    { name = "Power BI", icon = "powerbi.svg", work = true },
+    { name = "Streamlit", icon = "streamlit.svg", work = true },
+    { name = "Fabric", icon = "microsoft-fabric.svg", work = true, cv = "Microsoft Fabric" },
+    { name = "Next.js", icon = "window" },
+]
+
+[skills.quality]
+label = "Quality & monitoring"
+short = "Quality"
+icon = "shield"
+tools = [
+    { name = "Prometheus", icon = "prometheus.svg", work = true },
+    { name = "pytest", icon = "pytest.svg" },
+    { name = "Pydantic", icon = "pydantic.svg" },
+    { name = "ruff · mypy", icon = "ruff.svg", cv = "ruff, mypy" },
+]
 
 # --------------------------------------------------------------- education ---
 

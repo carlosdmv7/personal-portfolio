@@ -1,7 +1,12 @@
 # Working in this repo
 
-Static HTML/CSS/JS, no build step, deployed from the repo root by GitHub Pages.
-There is nothing to compile: edit the file, push, it is live.
+Static HTML/CSS/JS, deployed from the repo root by GitHub Pages as it is.
+
+**`index.html` is generated. Never edit it.** Its words are in
+`content/site.toml`, the facts it shares with the CV (tools, degrees, links) in
+`cv/cv.toml`, its markup in `content/home.html.j2`. Edit those, run `make site`,
+commit both. CI fails when they disagree. The case studies in `projects/` and
+`404.html` are plain HTML, edited directly.
 
 Read [README.md](README.md) first — the ground rules live there, not here.
 This file only covers what an agent gets wrong that a human reading the README
@@ -41,7 +46,8 @@ For Power Market Lens:
 
 | Do not write | Because |
 |---|---|
-| A price forecast | It is on the roadmap, not in the app. |
+| That the battery is real, or trades | It is simulated: 1 MW / 2 MWh, planned and scored on real prices. |
+| "95% of the maximum" without the baseline | A seven-day average already earns 94%. Say both, and that the days are backtested. |
 | Anything that sounds like blackout prediction or grid security | Its ADR-008 tested that and rejected it. The app flags statistically unusual hours, nothing more. |
 | "Solar makes power cheap", or any cause of a price | Prices and generation are shown side by side. The project calls that an observation, not a cause. |
 
@@ -59,8 +65,7 @@ What he does at RESRG, as he scoped it on 27 Sep 2026, so the CV, the site and
 his LinkedIn claim the same: dbt at work is only the tests on what the KPI app
 writes back (the heavy dbt is in the personal projects); email is for pipeline
 notifications, never a data source; near-real-time inventory was shared with
-the data engineering team, so it is not his claim; his dashboards are supply
-chain, finance and quality, not production; he deploys the Streamlit apps on AWS
+the data engineering team, so it is not his claim; he deploys the Streamlit apps on AWS
 himself, and Power BI does not run there. REST APIs are light at work: fine on
 the CV, kept off LinkedIn.
 
@@ -72,6 +77,20 @@ production: keep it in the stack, never in an experience bullet.
 Added by Carlos on 25 Dec 2026: he uses DAX, Git and T-SQL at RESRG, so the
 stack marks them as used at work. Power Market Lens stays off the CV for now;
 it is on the site only.
+
+Added by Carlos on 29 Dec 2026:
+
+- His apps and dashboards serve supply chain, finance, purchasing, quality,
+  operations, HR and EHS.
+- He designed and built an app that extracts data from documents with GPT models
+  on Azure AI Foundry: **100,000+ documents in three months, 10+ types**, SQS,
+  and Prefect queues for high, normal and bulk priority. That is everything that
+  may be said. Never name document types, customers, suppliers, systems or
+  amounts, and give no accuracy or hours-saved figure unless he supplies one.
+- The site does not ask for a job. No "open to roles", no "if you're hiring", no
+  certifications in preparation. `status` in `site.toml` turns a badge on if he
+  wants one. Relocation is on the CV only.
+- Retro-billing is a supporting detail, never a headline figure.
 
 Also from Carlos, 15 Nov 2026: he automated customer retro-billing at RESRG,
 **~99% less manual work** (labour/SG&A) with a **100% match** against the
@@ -86,7 +105,7 @@ them all executives, and don't add "weekly" or "daily" unless he gives it.
 ## Before saying it is done
 
 ```bash
-make brand-check                                             # must exit 0
+make brand-check site-check                                  # must exit 0
 lychee --config lychee.toml './**/*.html' './*.md' './docs/**/*.md'
 .venv/bin/python tools/render-check.py --shots /tmp/shots    # must exit 0
 ```

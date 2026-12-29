@@ -1,0 +1,23 @@
+# index.html is generated from content/site.toml, cv/cv.toml and
+# content/home.html.j2, and committed because Pages serves the repo as it is.
+# This fails when it was edited by hand, or not rebuilt after its sources changed.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install jinja2==3.1.6
+      - run: make site-check PY=python

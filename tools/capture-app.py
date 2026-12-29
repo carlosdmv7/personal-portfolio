@@ -32,6 +32,7 @@ from playwright.sync_api import sync_playwright
 
 JMI = "https://job-market-intelligence-carlosdmv7.streamlit.app/~/+"
 SHR = "https://carlosdmv7.github.io/spanish-housing-radar/app"
+PML = "https://carlosdmv7.github.io/power-market-lens/"
 PAGES = {
     "jmi-home": f"{JMI}/",
     "jmi-my-fit": f"{JMI}/CV_Match",
@@ -61,18 +62,29 @@ def capture_shr(browser, out: pathlib.Path) -> None:
     print("captured shr-home.png, shr-buy-or-rent.png", flush=True)
 
 
+def capture_pml(browser, out: pathlib.Path) -> None:
+    """The plan's chart for the latest day, narrow enough to read on a card."""
+    page = browser.new_page(viewport={"width": 820, "height": 1000}, device_scale_factor=2, locale="en-GB")
+    page.goto(PML, wait_until="networkidle", timeout=60_000)
+    page.locator("main .card").first.screenshot(path=out / "pml-plan.png")
+    page.close()
+    print("captured pml-plan.png", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, type=pathlib.Path)
-    ap.add_argument("--only", choices=["jmi", "shr"])
+    ap.add_argument("--only", choices=["jmi", "shr", "pml"])
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        if args.only != "jmi":
+        if args.only in (None, "shr"):
             capture_shr(browser, args.out)
-        for name, url in PAGES.items() if args.only != "shr" else ():
+        if args.only in (None, "pml"):
+            capture_pml(browser, args.out)
+        for name, url in PAGES.items() if args.only in (None, "jmi") else ():
             page = browser.new_page(viewport={"width": 1440, "height": 2400}, device_scale_factor=2)
             sep = "&" if "?" in url else "?"
             page.goto(f"{url}{sep}embed=true", wait_until="networkidle", timeout=120_000)

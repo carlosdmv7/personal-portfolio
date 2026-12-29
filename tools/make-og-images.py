@@ -30,10 +30,10 @@ PAD = 82
 CARDS = {
     "og-home": {
         "eyebrow": "CARLOS DE MANUEL  ·  DATA & ANALYTICS ENGINEER",
-        "headline": "Data you can trust:\nmodelled, tested,\ndocumented.",
-        "sub": "Snowflake · dbt · Python · Prefect · AWS. I build the layer "
-               "between raw data and decisions.",
-        "chips": ["20+ PLANTS", "NA · APAC · EMEA", "130+ GOVERNED KPIS"],
+        "headline": "I turn messy\nprocesses into data\nand AI tools people use",
+        "sub": "Data platforms and AI apps, end to end, "
+               "for a global manufacturer.",
+        "chips": ["SNOWFLAKE", "PYTHON", "AZURE AI FOUNDRY", "AWS", "POWER BI"],
     },
     "og-job-market-intelligence": {
         "eyebrow": "CASE STUDY  ·  JOB MARKET INTELLIGENCE ENGINE",
@@ -49,7 +49,7 @@ CARDS = {
         "sub": "An Opportunity Score built from the z-score of €/m² against a local "
                "benchmark that trusts each barrio only as far as its data earns — an "
                "empirical-Bayes blend of barrio and district.",
-        "chips": ["21 DBT MODELS", "212 DATA TESTS", "4 SOURCES", "STATIC WEB APP"],
+        "chips": ["20+ DBT MODELS", "200+ DATA TESTS", "4 SOURCES", "STATIC WEB APP"],
     },
 }
 

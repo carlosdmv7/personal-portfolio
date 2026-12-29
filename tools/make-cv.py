@@ -50,6 +50,12 @@ def publishable(path: Path) -> bool:
     return subprocess.run(["git", "-C", str(ROOT), "check-ignore", "-q", str(path)]).returncode != 0
 
 
+def skill_line(group: dict) -> tuple[str, str]:
+    """(label, "Snowflake, dbt, …"): the site shows the same list with logos."""
+    return group["label"], ", ".join(t.get("cv", t["name"]) for t in group["tools"]
+                                    if t.get("cv") is not False)
+
+
 def md(text: str) -> str:
     """The one bit of markup cv.toml uses: **bold**."""
     # collapse layout whitespace only: a non-breaking space in cv.toml ("23\u00a0to\u00a0180")
@@ -95,7 +101,7 @@ def render(browser, data: dict, name: str, out: Path, preview: bool = False) -> 
     page_html = tpl.render(
         p=data["person"], v=v, jobs=jobs, x=data["extras"],
         projects=[data["projects"][k] for k in v["projects"]],
-        skills=[data["skills"][k] for k in v["skills"]],
+        skills=[skill_line(data["skills"][k]) for k in v["skills"]],
         education=data["education"], fonts=(ROOT / "fonts").as_uri(),
     )
     src = CV / f".{name}.html"          # gitignored; kept for debugging
