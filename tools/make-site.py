@@ -49,7 +49,9 @@ def problems(cv: dict, site: dict, icons: dict) -> list[str]:
 
 
 def build() -> str:
-    cv, site, icons = read(ROOT / "cv/cv.toml"), read(CONTENT / "site.toml"), read(CONTENT / "icons.toml")
+    cv, icons = read(ROOT / "cv/cv.toml"), read(CONTENT / "icons.toml")
+    headline = next(iter(cv["variants"].values()))["headline"]
+    site = tomllib.loads((CONTENT / "site.toml").read_text(encoding="utf-8").replace("{title}", headline))
     if found := problems(cv, site, icons):
         sys.exit("site.toml / cv.toml: " + "; ".join(found))
 
@@ -62,7 +64,6 @@ def build() -> str:
                       trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters |= {"md": md, "heading": heading}
     env.globals["icon"] = icon
-    headline = next(iter(cv["variants"].values()))["headline"]
     return env.get_template("home.html.j2").render(cv=cv, person=cv["person"], headline=headline, **site)
 
 

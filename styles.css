@@ -596,7 +596,7 @@ section + .freshness,
     --gap: 1.6rem;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--steps, 6), minmax(0, 1fr));
     gap: var(--gap);
     margin: 2rem 0 1.6rem;
 }
@@ -1022,7 +1022,7 @@ section + .freshness,
 }
 .process-card { padding-top: 1.2rem; border-top: 2px solid var(--teal-500); }
 .process-card .icon { color: var(--teal-700); margin-bottom: 0.7rem; }
-.process-card h4 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: -0.01em; word-spacing: 0.08em; }
+.process-card :is(h3, h4) { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: -0.01em; word-spacing: 0.08em; }
 .process-card p { color: var(--ink-muted-2); font-size: 0.92rem; line-height: 1.6; }
 /* Each principle carries one piece of evidence, so it reads as a claim
    that can be checked rather than a slogan. */

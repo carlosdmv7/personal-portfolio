@@ -136,6 +136,17 @@
             if (!ok) bump('failing');
         }
 
+        // One phrase for a row with room for one: words and dot come from the
+        // same state, so a green sentence can never sit beside a red dot.
+        const age = ago(d.last_ingest_at);
+        const phrase = {
+            fresh: `on schedule · data from ${age}`,
+            stale: `running late · data from ${age}`,
+            cold: `paused · data from ${age}`,
+            failing: 'last run had a failure' + (age ? ` · data from ${age}` : ''),
+        }[worst];
+        if (phrase && setCell(row, 'summary', phrase, absolute(d.last_ingest_at))) updated++;
+
         if (!updated) return false;              // nothing usable — stay on the fallback
         if (worst !== null) row.dataset.state = worst;   // otherwise leave the grey dot
         row.dataset.freshnessSource = 'live';

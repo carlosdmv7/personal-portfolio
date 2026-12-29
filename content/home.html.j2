@@ -8,10 +8,10 @@
                     {% endif %}
                 </div>
 {% endmacro %}
-{% macro principle(c) %}
+{% macro principle(c, tag="h4") %}
                     <div class="process-card" data-reveal>
                         {{ icon(c.icon, "icon icon-lg") }}
-                        <h4>{{ c.title }}</h4>
+                        <{{ tag }}>{{ c.title }}</{{ tag }}>
                         <p>{{ c.text | md }}</p>
                         <p class="process-proof">{{ c.proof }}</p>
                     </div>
@@ -111,7 +111,7 @@
                 <div class="hero-inner">
                     <img class="hero-photo" src="images/profile.jpg" alt="Carlos De Manuel" width="520" height="520" fetchpriority="high" decoding="async">
                     <div class="hero-copy">
-                        {% if hero.status %}
+                        {% if hero.status is defined and hero.status %}
                         <span class="status-badge"><span class="status-dot"></span>{{ hero.status }}</span>
                         {% endif %}
                         <p class="hero-name">Carlos De Manuel · {{ headline }}</p>
@@ -148,7 +148,7 @@
                             <span class="exp-date">{{ job.dates }}</span>
                         </div>
                         <p class="exp-summary">{{ job.summary | md }}</p>
-                        {% if job.points %}
+                        {% if job.points is defined and job.points %}
                         <div class="exp-points">
                             {% for pt in job.points %}
                             <div class="exp-point">
@@ -170,7 +170,7 @@
                 <div class="ai-feature" data-reveal>
                     <h3>{{ ai.feature.title }}</h3>
                     <p>{{ ai.feature.text | md }}</p>
-                    <ol class="flow">
+                    <ol class="flow" style="--steps: {{ ai.feature.flow | length }}">
                         {% for n in ai.feature.flow %}
                         <li class="flow-node{{ " " ~ n.kind if n.kind is defined else "" }}">
                             <strong>{{ n.name }}</strong>
@@ -186,7 +186,7 @@
                 </div>
                 <div class="process-grid">
 {% for c in ai.cards %}
-{{ principle(c) }}
+{{ principle(c, "h3") }}
 {% endfor %}
                 </div>
             </div>
@@ -214,16 +214,14 @@
                             {% if p.live is defined %}
                             <p class="card-live" data-state="unknown"{% if p.live.hours is defined %} data-fresh-hours="{{ p.live.hours }}"{% endif %} data-freshness-project="{{ p.live.project }}" data-freshness-url="{{ p.live.url }}">
                                 <span class="fresh-dot" aria-hidden="true"></span>
-                                <span>Rebuilt {{ p.live.rebuilt }}<span hidden> · last run <span data-fresh="last_ci"></span></span></span>
+                                <span>Rebuilt {{ p.live.rebuilt }}<span hidden> · <span data-fresh="summary"></span></span></span>
                             </p>
                             {% endif %}
                             <div class="project-links">
                                 {% for l in p.links %}
                                 <a class="plink{{ " solid" if loop.first else "" }}" href="{{ l.url }}"{{ new_tab(l.url) }}>{{ l.text }}
                                     {{ icon("external" if l.url.startswith("http") else "right") }}
-                                    {% if l.url.startswith("http") %}
-                                    <span class="visually-hidden">({{ p.name }}, opens in a new tab)</span>
-                                    {% endif %}
+                                    <span class="visually-hidden">({{ p.name }}{% if l.url.startswith("http") %}, opens in a new tab{% endif %})</span>
                                 </a>
                                 {% endfor %}
                             </div>
@@ -248,7 +246,7 @@
                         <div class="card-label">{{ icon(g.icon) }}{{ g.short }}</div>
                         <div class="stack-list">
                             {% for t in g.tools %}
-                            <div class="stack-row{{ " at-work" if t.work is defined else "" }}">{% if "." in t.icon %}<img src="images/{{ t.icon }}" alt="">{% else %}{{ icon(t.icon, "stack-glyph") }}{% endif %}<span>{{ t.name }}{% if t.work is defined %}<span class="visually-hidden"> (used at work)</span>{% endif %}</span></div>
+                            <div class="stack-row{{ " at-work" if t.work | default(false) else "" }}">{% if "." in t.icon %}<img src="images/{{ t.icon }}" alt="">{% else %}{{ icon(t.icon, "stack-glyph") }}{% endif %}<span>{{ t.name }}{% if t.work | default(false) %}<span class="visually-hidden"> (used at work)</span>{% endif %}</span></div>
                             {% endfor %}
                         </div>
                     </div>

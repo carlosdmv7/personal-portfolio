@@ -2,13 +2,13 @@
 #
 # Facts shared with the CV (name, links, job title, tools, degrees) are in
 # cv/cv.toml. Case studies are their own pages in projects/.
-# **bold** is the only markup. To add, drop or reorder a card, move its block.
+# **bold** is the only markup, and {title} is the job title from cv.toml. To add, drop or reorder a card, move its block.
 # AGENTS.md lists the claims and figures that must not appear here.
 
 [meta]
-title = "Carlos De Manuel — Data & Analytics Engineer"
-description = "Data & Analytics Engineer building data platforms and AI apps end to end: Snowflake, Python, Prefect, AWS, Azure AI Foundry and Power BI, used in 20+ plants."
-social = "I turn messy processes into data and AI tools people use. Data & Analytics Engineer at a global manufacturer."
+title = "Carlos De Manuel — {title}"
+description = "{title} building data platforms and AI apps end to end: Snowflake, Python, Prefect, AWS, Azure AI Foundry and Power BI, used in 20+ plants."
+social = "I turn messy processes into data and AI tools people use. {title} at a global manufacturer."
 
 # -------------------------------------------------------------------- hero ---
 
@@ -31,7 +31,7 @@ eyebrow = "Nov 2023 → now"
 title = "Where I've worked"
 
 [[work.jobs]]
-role = "Data & Analytics Engineer"
+role = "{title}"
 company = "RESRG Automotive · Global automotive manufacturer"
 dates = "Jan 2025 — Present"
 summary = """A digital-transformation remit that became a data one: replacing manual work \
@@ -59,7 +59,6 @@ dates = "Nov 2023 — Jul 2024"
 summary = """Built a Python framework that checks healthcare ML models before anyone relies on them: \
 how they cope with missing or noisy clinical data, whether they work equally well for every group of \
 patients, and why they decide what they decide (SHAP). It became my BSc thesis."""
-points = []
 
 # ---------------------------------------------------------------------- ai ---
 
@@ -73,12 +72,12 @@ text = """This data used to be typed in by hand, or never left the file at all. 
 read, checked and stored as data the business can search and analyse, and mismatches are caught on the way."""
 note = "Three priorities, so a bulk load never holds up an urgent document. Designed, built and deployed by me at RESRG."
 flow = [
-    { name = "Documents", detail = "10+ types", icon = "document" },
+    { name = "Documents", detail = "10+ types" },
     { name = "SQS", detail = "absorbs the peaks" },
     { name = "Prefect queues", lanes = ["high", "normal", "bulk"] },
     { name = "GPT models", detail = "on Azure AI Foundry", kind = "ai" },
     { name = "Checks", detail = "catch mismatches" },
-    { name = "Data", detail = "to search and analyse", icon = "database", kind = "key" },
+    { name = "Data", detail = "to search and analyse" },
 ]
 
 [[ai.cards]]
