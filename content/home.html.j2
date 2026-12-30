@@ -8,10 +8,10 @@
                     {% endif %}
                 </div>
 {% endmacro %}
-{% macro principle(c, tag="h4") %}
+{% macro principle(c) %}
                     <div class="process-card" data-reveal>
                         {{ icon(c.icon, "icon icon-lg") }}
-                        <{{ tag }}>{{ c.title }}</{{ tag }}>
+                        <h4>{{ c.title }}</h4>
                         <p>{{ c.text | md }}</p>
                         <p class="process-proof">{{ c.proof }}</p>
                     </div>
@@ -96,7 +96,6 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#work">Work</a></li>
-                <li><a href="#ai">AI</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#stack">Stack</a></li>
                 <li><a href="#about">About</a></li>
@@ -148,46 +147,41 @@
                             <span class="exp-date">{{ job.dates }}</span>
                         </div>
                         <p class="exp-summary">{{ job.summary | md }}</p>
-                        {% if job.points is defined and job.points %}
-                        <div class="exp-points">
-                            {% for pt in job.points %}
-                            <div class="exp-point">
-                                {{ icon(pt.icon) }}
-                                <span><strong>{{ pt.lead }}</strong> {{ pt.text | md }}{% if pt.link is defined %} <a href="{{ pt.link }}">{{ pt.link_text }}</a>{% endif %}</span>
+                        {% if job.feature is defined %}
+                        <div class="feature">
+                            <h4>{{ job.feature.title }}</h4>
+                            <p>{{ job.feature.text | md }}</p>
+                            <ol class="flow" style="--steps: {{ job.feature.flow | length }}">
+                                {% for n in job.feature.flow %}
+                                <li class="flow-node{{ " " ~ n.kind if n.kind is defined else "" }}">
+                                    <strong>{{ n.name }}</strong>
+                                    {% if n.lanes is defined %}
+                                    <span class="flow-lanes">{% for l in n.lanes %}<span>{{ l }}</span>{% endfor %}</span>
+                                    {% else %}
+                                    <span>{{ n.detail }}</span>
+                                    {% endif %}
+                                </li>
+                                {% endfor %}
+                            </ol>
+                            <p class="feature-note">{{ job.feature.note }}</p>
+                        </div>
+                        {% endif %}
+                        {% if job.results is defined %}
+                        <div class="results">
+                            {% for r in job.results %}
+                            <div class="result card">
+                                {{ icon(r.icon, "icon icon-lg") }}
+                                <h4>{{ r.title }}</h4>
+                                <p>{{ r.text | md }}</p>
                             </div>
                             {% endfor %}
                         </div>
                         {% endif %}
+                        {% if job.foot is defined %}
+                        <p class="exp-foot">{{ job.foot | md }}</p>
+                        {% endif %}
                     </div>
                     {% endfor %}
-                </div>
-            </div>
-        </section>
-
-        <section id="ai">
-            <div class="container">
-{{ section_head(ai) }}
-                <div class="ai-feature" data-reveal>
-                    <h3>{{ ai.feature.title }}</h3>
-                    <p>{{ ai.feature.text | md }}</p>
-                    <ol class="flow" style="--steps: {{ ai.feature.flow | length }}">
-                        {% for n in ai.feature.flow %}
-                        <li class="flow-node{{ " " ~ n.kind if n.kind is defined else "" }}">
-                            <strong>{{ n.name }}</strong>
-                            {% if n.lanes is defined %}
-                            <span class="flow-lanes">{% for l in n.lanes %}<span>{{ l }}</span>{% endfor %}</span>
-                            {% else %}
-                            <span>{{ n.detail }}</span>
-                            {% endif %}
-                        </li>
-                        {% endfor %}
-                    </ol>
-                    <p class="ai-note">{{ ai.feature.note }}</p>
-                </div>
-                <div class="process-grid">
-{% for c in ai.cards %}
-{{ principle(c, "h3") }}
-{% endfor %}
                 </div>
             </div>
         </section>
@@ -245,7 +239,7 @@
                     <div class="stack-card card" data-reveal>
                         <div class="card-label">{{ icon(g.icon) }}{{ g.short }}</div>
                         <div class="stack-list">
-                            {% for t in g.tools %}
+                            {% for t in g.tools if t.site | default(true) %}
                             <div class="stack-row{{ " at-work" if t.work | default(false) else "" }}">{% if "." in t.icon %}<img src="images/{{ t.icon }}" alt="">{% else %}{{ icon(t.icon, "stack-glyph") }}{% endif %}<span>{{ t.name }}{% if t.work | default(false) %}<span class="visually-hidden"> (used at work)</span>{% endif %}</span></div>
                             {% endfor %}
                         </div>

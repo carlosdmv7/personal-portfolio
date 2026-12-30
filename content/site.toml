@@ -8,18 +8,19 @@
 [meta]
 title = "Carlos De Manuel — {title}"
 description = "{title} building data platforms and AI apps end to end: Snowflake, Python, Prefect, AWS, Azure AI Foundry and Power BI, used in 20+ plants."
-social = "I turn messy processes into data and AI tools people use. {title} at a global manufacturer."
+social = "I build data and AI products with real business impact. {title} at a global manufacturer."
 
 # -------------------------------------------------------------------- hero ---
 
 [hero]
 status = ""     # a small badge above the name, such as "Open to new roles"; empty hides it
-title = "I turn messy processes into **data and AI tools people use**"
-lede = """At **RESRG Automotive**, a global manufacturer, I work end to end: the pipelines, \
-the Snowflake models, and the dashboards and AI apps on top, for teams from supply chain \
-and finance to purchasing, quality and HR."""
+title = "I build data and AI products with **real business impact**"
+lede = """At **RESRG Automotive**, a global manufacturer, I take business problems from the first \
+conversation to a solution in production: data platforms, dashboards and AI apps that save time, \
+cut costs and catch errors."""
 proof = [
     { figure = "100,000+", text = "documents read in three months by an AI app I built" },
+    { figure = "130+", text = "KPIs with one agreed definition, across 20+ plants" },
     { figure = "100+", text = "people use my apps and dashboards, from executives to plant managers" },
     { figure = "~90%", text = "faster stock loading, at ~30% lower cost" },
 ]
@@ -28,49 +29,24 @@ proof = [
 
 [work]
 eyebrow = "Nov 2023 → now"
-title = "Where I've worked"
+title = "Experience and impact"
 
 [[work.jobs]]
 role = "{title}"
 company = "RESRG Automotive · Global automotive manufacturer"
 dates = "Jan 2025 — Present"
-summary = """A digital-transformation remit that became a data one: replacing manual work \
-with governed data, and with the apps and AI people use on top of it."""
-points = [
-    { icon = "document", lead = "Documents, read by AI.", text = """Designed and built an app that \
-turns business documents of **10+ types** into checked, searchable data: **100,000+ in three months**, \
-with GPT models on Azure AI Foundry.""", link = "#ai", link_text = "How it works" },
-    { icon = "trend", lead = "From the boardroom to the line.", text = """Power BI and Streamlit used by \
-**100+ people**, from executives to plant managers, across supply chain, finance, purchasing, quality, \
-operations, HR and EHS."""},
-    { icon = "branch", lead = "One definition per KPI.", text = """Led the move from plant Excel trackers \
-to one governed KPI layer in Snowflake: **130+ KPIs** agreed with their owners across **20+ plants**, \
-managed in an app I built."""},
-    { icon = "database", lead = "Pipelines that keep up.", text = """Python ETL into Snowflake on Prefect. \
-Stock loading runs **~90% faster at ~30% lower cost**, and customer retro-billing needs ~99% less manual work."""},
-    { icon = "layers", lead = "Built to run.", text = """Deployed on AWS (EC2, S3, EFS, SQS) in Docker, with \
-CI/CD and Prometheus, and shipped in short Agile iterations on Azure DevOps."""},
-]
+summary = """A digital-transformation remit that became a data one: finding where time, money \
+or accuracy is being lost, and building what fixes it."""
+foot = """My apps run in production on AWS (EC2, S3, EFS, SQS) with Docker, CI/CD and Prometheus. \
+I also automated customer retro-billing, with ~99% less manual work."""
 
-[[work.jobs]]
-role = "Data Scientist — Internship"
-company = "Biomedical Data Science Lab (BDS Lab) · ITACA — UPV"
-dates = "Nov 2023 — Jul 2024"
-summary = """Built a Python framework that checks healthcare ML models before anyone relies on them: \
-how they cope with missing or noisy clinical data, whether they work equally well for every group of \
-patients, and why they decide what they decide (SHAP). It became my BSc thesis."""
-
-# ---------------------------------------------------------------------- ai ---
-
-[ai]
-eyebrow = "In what I ship · in how I build"
-title = "AI, where it earns its place"
-
-[ai.feature]
-title = "An app that reads the documents, so people don't have to"
-text = """This data used to be typed in by hand, or never left the file at all. Now each document is \
-read, checked and stored as data the business can search and analyse, and mismatches are caught on the way."""
-note = "Three priorities, so a bulk load never holds up an urgent document. Designed, built and deployed by me at RESRG."
+# The first result, drawn as the path one document takes. `flow` takes any number of steps.
+[work.jobs.feature]
+title = "Business documents, turned into data teams can use"
+text = """They used to be typed in by hand, or their data never left the file. I designed and built an AI app \
+that reads and checks them: **100,000+ in three months**, across 10+ types. Teams get the data sooner, \
+mismatches are caught on the way, and the business can analyse what it could not see before."""
+note = "Three priorities, so a bulk load never holds up an urgent document."
 flow = [
     { name = "Documents", detail = "10+ types" },
     { name = "SQS", detail = "absorbs the peaks" },
@@ -80,21 +56,31 @@ flow = [
     { name = "Data", detail = "to search and analyse" },
 ]
 
-[[ai.cards]]
-icon = "chip"
-title = "In my own projects"
-text = """An LLM reads job ads and lists the tools each one asks for, in batches that fit a free \
-quota. Another project forecasts electricity prices with LightGBM, because that question needs \
-numbers, not words."""
-proof = "The model follows from the question."
+[[work.jobs.results]]
+icon = "target"
+title = "One version of the truth"
+text = """Plants tracked their KPIs in their own Excel files. I led the move to one governed layer in Snowflake: \
+**130+ KPIs** agreed with their owners across **20+ plants**, managed in an app I built."""
 
-[[ai.cards]]
-icon = "agents"
-title = "In how I build"
-text = """I develop with AI, and on my own projects I run several coding agents side by side in T3 Code. \
-Each works on its own branch, tests decide what passes, and a second model reviews risky changes. \
-The decisions stay mine."""
-proof = "Own branch · tests · second review · my call."
+[[work.jobs.results]]
+icon = "trend"
+title = "Stock data, faster and cheaper"
+text = """Slow queries and idle compute were costing time and money. After tuning both, stock loading runs \
+**~90% faster at ~30% lower cost**."""
+
+[[work.jobs.results]]
+icon = "columns"
+title = "Decisions on shared data"
+text = """Power BI dashboards and Streamlit apps used by **100+ people**, from executives to plant managers, \
+in supply chain, finance, purchasing, quality, operations, HR and EHS."""
+
+[[work.jobs]]
+role = "Data Scientist — Internship"
+company = "Biomedical Data Science Lab (BDS Lab) · ITACA — UPV"
+dates = "Nov 2023 — Jul 2024"
+summary = """Built a Python framework that checks healthcare ML models before anyone relies on them: \
+how they cope with missing or noisy clinical data, whether they work equally well for every group of \
+patients, and why they decide what they decide (SHAP). It became my BSc thesis."""
 
 # ---------------------------------------------------------------- projects ---
 # Links: the first one is the main button. `live` is the project's status.json
@@ -160,8 +146,8 @@ links = [
 [stack]
 eyebrow = "What I work with"
 title = "Tech stack"
-key = "Used at RESRG. The rest comes from my projects, internship and degrees."
-groups = ["warehouse", "languages", "platform", "ai", "bi", "quality"]
+key = "Backed by professional experience"
+groups = ["data", "pipelines", "cloud", "ai"]
 
 # ------------------------------------------------------------------- about ---
 
@@ -169,16 +155,18 @@ groups = ["warehouse", "languages", "platform", "ai", "bi", "quality"]
 eyebrow = "Valencia, Spain"
 title = "A bit about me"
 text = [
-    """Data and analytics is the core of what I do, and the work goes wider: I also design and ship the apps, \
-and add AI where it takes a manual step away. What I enjoy most is the stretch between **a messy process and a tool \
-people actually use**, so I start with the people who run it, and measure the result in what changed for them.""",
-    """I come from **biomedical engineering** and an MSc in data analysis and process improvement, and kept \
-one rule from there: if someone is going to act on a number, they should be able to **see where it came from**.""",
+    """I work where **the business meets the technology**. I start from what a team needs to decide, save or fix, \
+and build what gets them there: the data underneath, the app on top, and AI when it does the job better. \
+It counts when it **saves time or money, and people choose to use it**.""",
+    """I'm an engineer with a master's in **data analysis and process improvement**, so I look at how the work \
+runs before I pick a tool. The tools change every year. I keep up by building with them, which is what the \
+projects above are for.""",
 ]
 cards_title = "How I work"
 cards = [
     { icon = "target", title = "Start from the decision", text = "Who acts on the number, and what would they do differently?", proof = "130+ KPIs agreed with their business owners." },
     { icon = "filter", title = "Simplify, then automate", text = "Automating a broken process only makes it fail faster.", proof = "Plant Excel trackers replaced, not copied into code." },
+    { icon = "agents", title = "Build with AI, own the result", text = "On my own projects, coding agents work in parallel, each on its own branch. The decisions stay mine.", proof = "Tests on every change, a second review on risky ones." },
     { icon = "trend", title = "Measure what changed", text = "In time, cost or errors. Drop what the data says isn't working.", proof = "Stock loading: ~90% faster, ~30% cheaper." },
 ]
 
@@ -192,5 +180,5 @@ title = "Education & languages"
 # ----------------------------------------------------------------- contact ---
 
 [contact]
-title = "Let's talk"
-text = "About data, AI, or a process that still runs on spreadsheets. Email reaches me fastest."
+title = "Let's talk data, AI and business"
+text = "A project, an idea or a question: I'm always glad to hear from you."

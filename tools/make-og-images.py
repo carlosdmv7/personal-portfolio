@@ -30,7 +30,7 @@ PAD = 82
 CARDS = {
     "og-home": {
         "eyebrow": "CARLOS DE MANUEL  ·  DATA & ANALYTICS ENGINEER",
-        "headline": "I turn messy\nprocesses into data\nand AI tools people use",
+        "headline": "I build data and\nAI products with real\nbusiness impact",
         "sub": "Data platforms and AI apps, end to end, "
                "for a global manufacturer.",
         "chips": ["SNOWFLAKE", "PYTHON", "AZURE AI FOUNDRY", "AWS", "POWER BI"],

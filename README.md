@@ -88,7 +88,7 @@ in every header, so a reader compares them without being asked to.
 
 **Colour.** All 22 tokens live in `:root` in `styles.css`; there are no hex or
 `rgba()` literals anywhere else in the file. `--petrol-900` is the only dark
-surface (header band, footer band, freshness strip, and the AI panel on the home page), always with `--sand-100`
+surface (header band, footer band, freshness strip, and the home page hero), always with `--sand-100`
 text. `--amber-500` and `--sand-100` are never text on a light background.
 `--rust-500` is graphical only; rust *text* and rust *fills with white labels*
 use `--rust-700`.
