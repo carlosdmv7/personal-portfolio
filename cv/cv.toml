@@ -24,14 +24,14 @@ file_prefix = "CarlosDeManuel"   # cover letters: CarlosDeManuel-CoverLetter-<Co
 [variants.data-analytics-engineer]
 file = "carlos-de-manuel-cv.pdf"
 headline = "Data & Analytics Engineer"
-summary = """Data & Analytics Engineer at a global automotive manufacturer. I turn manual \
-processes into data products and AI apps, end to end: Python pipelines on Prefect, Snowflake \
-models, and Power BI dashboards and Streamlit apps on AWS, used in 20+\u00A0plants across \
+summary = """Data & Analytics Engineer at a global automotive manufacturer. I build \
+data products and AI apps with measurable business impact, end to end: Python pipelines on Prefect, Snowflake \
+models, and Streamlit apps on AWS and Power BI dashboards, used in 20+\u00A0plants across \
 North America, APAC and EMEA."""
 # Ordered by impact: outcomes first, scope and platform after.
 experience = ["documents", "products", "pipelines", "layer", "platform", "retrobilling"]
 projects = ["jmi", "shr"]
-skills = ["warehouse", "languages", "platform", "ai", "bi", "quality"]
+skills = ["data", "pipelines", "cloud", "ai"]
 
 # -------------------------------------------------------------- experience ---
 
@@ -100,81 +100,64 @@ out errors like a 707 m² one-bedroom once listed as the top deal. Weekly scrapi
 # One list for the CV and the site's Tech stack section.
 #   name   what the site shows        icon  a file in images/, or a glyph in content/icons.toml
 #   work   true = used at RESRG       cv    the CV's wording when it differs; false = site only
-# LightGBM is site only because its project, Power Market Lens, is not on the CV.
+#   site   false = CV only: worth a keyword match, too basic or too minor for the site
 
-[skills.warehouse]
-label = "Data modelling & warehousing"
-short = "Warehouse"
+[skills.data]
+label = "Data & BI"
+short = "Data & BI"
 icon = "database"
 tools = [
     { name = "Snowflake", icon = "snowflake.svg", work = true },
+    { name = "SQL, T-SQL", icon = "sql.svg", work = true },
     { name = "dbt", icon = "dbt.svg", work = true },
+    { name = "Power BI", icon = "powerbi.svg", work = true },
+    { name = "DAX", work = true, site = false },
+    { name = "Fabric", icon = "microsoft-fabric.svg", work = true, cv = "Microsoft Fabric" },
+    { name = "Dimensional modelling", icon = "star-schema", cv = "dimensional modelling (Kimball)" },
     { name = "DuckDB", icon = "duckdb.svg" },
-    { name = "Kimball", icon = "star-schema", cv = "dimensional modelling (Kimball)" },
 ]
 
-[skills.languages]
-label = "Languages & APIs"
-short = "Languages"
+[skills.pipelines]
+label = "Python & pipelines"
+short = "Python & pipelines"
 icon = "code"
 tools = [
     { name = "Python", icon = "python.svg", work = true },
-    { name = "SQL, T-SQL", icon = "sql.svg", work = true },
-    { name = "DAX", icon = "sigma", work = true },
+    { name = "Prefect", icon = "prefect.svg", work = true },
     { name = "REST APIs", icon = "arrows", work = true },
-    { name = "Bash", icon = "bash.svg" },
-    { name = "Jinja", icon = "jinja.svg" },
+    { name = "Airflow", icon = "airflow.svg" },
+    { name = "pytest", icon = "pytest.svg" },
+    { name = "Pydantic", icon = "pydantic.svg" },
+    { name = "ruff, mypy", site = false },
+    { name = "Bash", site = false },
 ]
 
-[skills.platform]
-label = "Platform & CI/CD"
-short = "Platform"
+[skills.cloud]
+label = "Cloud & CI/CD"
+short = "Cloud & CI/CD"
 icon = "branch"
 tools = [
     { name = "AWS", icon = "aws.svg", work = true },
-    { name = "Prefect", icon = "prefect.svg", work = true },
     { name = "Docker", icon = "docker.svg", work = true },
     { name = "Azure DevOps", icon = "azure.svg", work = true },
+    { name = "Azure Pipelines", icon = "azure.svg", work = true },
     { name = "Git", icon = "git.svg", work = true },
+    { name = "Make", icon = "terminal", work = true },
+    { name = "Prometheus", icon = "prometheus.svg", work = true },
     { name = "GitHub Actions", icon = "githubactions.svg" },
-    { name = "Airflow", icon = "airflow.svg" },
-    { name = "Make", icon = "terminal" },
 ]
 
 [skills.ai]
-label = "AI & ML"
-short = "AI & ML"
+label = "AI & apps"
+short = "AI & apps"
 icon = "chip"
 tools = [
     { name = "Azure AI Foundry", icon = "azure.svg", work = true, cv = "GPT models on Azure AI Foundry" },
+    { name = "Streamlit", icon = "streamlit.svg", work = true },
     { name = "Gemini API", icon = "gemini.svg" },
     { name = "Coding agents", icon = "agents", cv = "coding agents (Claude Code)" },
-    { name = "LLM evals", icon = "checklist", cv = "LLM evaluation" },
-    { name = "scikit-learn", icon = "scikitlearn.svg" },
-    { name = "LightGBM", icon = "tree", cv = false },
-    { name = "SHAP", icon = "bars" },
-]
-
-[skills.bi]
-label = "BI & apps"
-short = "BI & apps"
-icon = "columns"
-tools = [
-    { name = "Power BI", icon = "powerbi.svg", work = true },
-    { name = "Streamlit", icon = "streamlit.svg", work = true },
-    { name = "Fabric", icon = "microsoft-fabric.svg", work = true, cv = "Microsoft Fabric" },
+    { name = "LLM evaluation", site = false },
     { name = "Next.js", icon = "window" },
-]
-
-[skills.quality]
-label = "Quality & monitoring"
-short = "Quality"
-icon = "shield"
-tools = [
-    { name = "Prometheus", icon = "prometheus.svg", work = true },
-    { name = "pytest", icon = "pytest.svg" },
-    { name = "Pydantic", icon = "pydantic.svg" },
-    { name = "ruff · mypy", icon = "ruff.svg", cv = "ruff, mypy" },
 ]
 
 # --------------------------------------------------------------- education ---

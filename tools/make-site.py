@@ -41,7 +41,7 @@ def heading(text: str) -> Markup:
 
 def problems(cv: dict, site: dict, icons: dict) -> list[str]:
     """Mistakes that would still render, but as a broken image or an empty icon."""
-    tools = [t for g in site["stack"]["groups"] for t in cv["skills"][g]["tools"]]
+    tools = [t for g in site["stack"]["groups"] for t in cv["skills"][g]["tools"] if t.get("site", True)]
     names = [t["icon"] for t in tools] + [cv["skills"][g]["icon"] for g in site["stack"]["groups"]]
     found = [f"no icon {n!r}" for n in names if not (n in icons or (ROOT / "images" / n).is_file())]
     found += [f"no image {p['image']!r}" for p in site["projects"]["items"] if not (ROOT / p["image"]).is_file()]

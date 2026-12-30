@@ -74,8 +74,8 @@ through Azure AI Foundry (so the stack says that, not "OpenAI API"), and uses
 Fabric and Azure DevOps with Agile iterations. Airflow is coursework, not
 production: keep it in the stack, never in an experience bullet.
 
-Added by Carlos on 25 Dec 2026: he uses DAX, Git and T-SQL at RESRG, so the
-stack marks them as used at work. Power Market Lens stays off the CV for now;
+Added by Carlos on 25 Dec 2026: he uses DAX, Git and T-SQL at RESRG, so they
+count as used at work (DAX is on the CV only, see below). Power Market Lens stays off the CV for now;
 it is on the site only.
 
 Added by Carlos on 29 Dec 2026:
@@ -91,6 +91,18 @@ Added by Carlos on 29 Dec 2026:
   certifications in preparation. `status` in `site.toml` turns a badge on if he
   wants one. Relocation is on the CV only.
 - Retro-billing is a supporting detail, never a headline figure.
+
+Added by Carlos on 30 Dec 2026:
+
+- The home page leads with results for the business. AI has no section of its
+  own: it appears where it produced a result, and in "How I work".
+- He uses Make and Azure Pipelines at RESRG.
+- scikit-learn, LightGBM and SHAP are not in the stack: machine learning is not
+  his focus now. Basic or minor tools (DAX, Bash, linters) are on the CV only.
+- Introduce him as an engineer with a master's in data analysis and process
+  improvement. The biomedical degree is stated under Education, not in the bio.
+- No copy that makes his work sound small, such as "a process that still runs
+  on spreadsheets". Only his apps run on AWS; Power BI does not.
 
 Also from Carlos, 15 Nov 2026: he automated customer retro-billing at RESRG,
 **~99% less manual work** (labour/SG&A) with a **100% match** against the

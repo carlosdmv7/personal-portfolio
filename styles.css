@@ -10,7 +10,7 @@
 
    COLOUR RULES (hard, verified — run `make check`)
      · Every colour is a token in :root. No hardcoded hex below these blocks.
-     · --petrol-900 is the ink AND the only dark surface: the header and footer
+     · --petrol-900 is the ink AND the only dark surface: the header, hero and footer
        bands, with --sand-100 text. Never put --teal-500 on it (2.4:1).
      · --amber-500 and --sand-100 are never text on a light background.
        Fills, badges and charts only.
@@ -302,7 +302,14 @@ section + section { border-top: 1px solid var(--border); }
 /* The first screen has to answer three things before any scroll: who, what
    he gets done, and the proof. Photo beside the copy on wide screens, a small
    portrait above it on a phone. */
-.hero { padding: 8.5rem 0 4.5rem; }
+/* The header's petrol band runs on through it, so the page still has one dark
+   colour and opens on its strongest contrast. Amber is text here only. */
+.hero { padding: 8.5rem 0 3.5rem; background: var(--petrol-900); color: var(--sand-100); z-index: 1; }
+.hero :focus-visible { outline-color: var(--sand-100); }
+.hero .btn-primary { background: var(--sand-100); color: var(--ink); }
+.hero .btn-primary:hover { background: var(--surface); }
+.hero :is(.btn-secondary, .btn-ghost) { background: transparent; color: var(--sand-100); border-color: var(--teal-200); }
+.hero :is(.btn-secondary, .btn-ghost):hover { background: var(--teal-700); }
 .hero-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
@@ -314,44 +321,44 @@ section + section { border-top: 1px solid var(--border); }
     grid-column: 2; grid-row: 1;
     width: 100%; height: auto; aspect-ratio: 1;
     border-radius: 18px;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
+    border: 1px solid var(--teal-200);
     object-fit: cover;
 }
 .hero-name {
     font-family: var(--font-mono);
     font-size: clamp(0.88rem, 2vw, 1rem);
     letter-spacing: 0.02em;
-    color: var(--ink-muted);
+    color: var(--sand-400);
     margin-bottom: 0.8rem;
 }
 .hero-proof {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
     margin-top: 3.5rem;
-    padding-top: 1.6rem;
-    border-top: 1px solid var(--border);
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--teal-700);
 }
-.hero-proof li { font-size: 0.95rem; line-height: 1.5; color: var(--ink-muted-2); max-width: 34ch; }
+.hero-proof li { font-size: 0.95rem; line-height: 1.5; color: var(--sand-400); max-width: 34ch; }
 .hero-proof strong {
     display: block;
     font-family: var(--font-display);
-    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    font-size: clamp(1.7rem, 3.6vw, 2.6rem);
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.03em;
-    color: var(--teal-700);
+    color: var(--sand-100);
     margin-bottom: 0.3rem;
 }
 @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; }
-    .hero-photo { grid-column: 1; width: 104px; border-radius: 14px; box-shadow: var(--shadow-sm); }
+    .hero-photo { grid-column: 1; width: 104px; border-radius: 14px; }
     .hero-copy { grid-row: 2; }
+    .hero-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
 }
 @media (max-width: 560px) {
-    .hero-proof { grid-template-columns: 1fr; gap: 1.1rem; margin-top: 2.2rem; }
+    .hero-proof { gap: 1.4rem 1.1rem; margin-top: 2.2rem; }
 }
 
 .status-badge {
@@ -391,17 +398,15 @@ section + section { border-top: 1px solid var(--border); }
     line-height: 1.06;
     letter-spacing: -0.035em;
     margin-bottom: 1.4rem;
-    color: var(--ink);
 }
-.hero-title .accent { color: var(--teal-700); }
+.hero-title .accent { color: var(--amber-500); }
 .hero-desc {
     font-size: clamp(1rem, 2vw, 1.15rem);
-    color: var(--ink-muted);
-    max-width: 66ch;
+    max-width: 60ch;
     line-height: 1.72;
     margin-bottom: 2.2rem;
 }
-.hero-desc strong { color: var(--ink); font-weight: 600; }
+.hero-desc strong { font-weight: 600; }
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* ---------- Freshness strip ----------
@@ -523,7 +528,6 @@ section + .freshness,
 }
 
 /* ---------- Experience ---------- */
-.timeline { max-width: 860px; }
 .exp-item {
     position: relative;
     padding-left: 2.25rem;
@@ -553,17 +557,18 @@ section + .freshness,
     white-space: nowrap;
 }
 
-.exp-summary { color: var(--ink-muted); margin-top: 0.6rem; line-height: 1.7; }
+.exp-summary { color: var(--ink-muted); margin-top: 0.6rem; line-height: 1.7; max-width: 78ch; }
 /* de-emphasized (internship) */
 .exp-item.secondary .exp-role { font-size: 1.1rem; }
 .exp-item.secondary .exp-company { color: var(--ink-muted); }
 
-.exp-points { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.4rem; }
-.exp-point { display: flex; gap: 0.85rem; }
-.exp-point .icon { color: var(--teal-700); margin-top: 3px; }
-.exp-point strong { color: var(--ink); font-weight: 600; }
-.exp-point span { color: var(--ink-muted); line-height: 1.68; }
-.exp-point a { color: var(--rust-700); text-underline-offset: 2px; white-space: nowrap; }
+.exp-foot { color: var(--ink-muted); margin-top: 1.4rem; font-size: 0.95rem; line-height: 1.7; max-width: 82ch; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem; margin-top: 1.1rem; }
+.result { padding: 1.5rem; }
+.result .icon { color: var(--teal-700); margin-bottom: 0.7rem; }
+.result h4 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; word-spacing: 0.08em; margin-bottom: 0.4rem; }
+.result p { color: var(--ink-muted-2); font-size: 0.95rem; line-height: 1.65; }
+.result strong, .feature p strong { color: var(--ink); font-weight: 600; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .tag {
@@ -578,19 +583,17 @@ section + .freshness,
 }
 .tag.accent { color: var(--teal-700); border-color: var(--teal-500); background: var(--teal-050); }
 
-/* ---------- AI ---------- */
-/* The home page's one dark panel, the way the freshness strip is on a case
-   study: a real system, drawn as the path one document takes through it. */
-.ai-feature {
-    background: var(--petrol-900);
-    color: var(--sand-100);
+/* ---------- Feature: one result, drawn as a system ---------- */
+.feature {
+    background: var(--teal-050);
+    border: 1px solid var(--teal-200);
     border-radius: var(--radius);
-    padding: clamp(1.4rem, 3.4vw, 2.6rem);
-    margin-bottom: 3rem;
+    padding: clamp(1.3rem, 3vw, 2.2rem);
+    margin-top: 1.8rem;
 }
-.ai-feature h3 { font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; word-spacing: 0.08em; margin-bottom: 0.7rem; }
-.ai-feature > p { max-width: 68ch; }
-.ai-note { font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--sand-400); }
+.feature h4 { font-family: var(--font-display); font-size: clamp(1.25rem, 2.4vw, 1.55rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; word-spacing: 0.08em; margin-bottom: 0.7rem; }
+.feature > p { max-width: 78ch; color: var(--ink-muted-2); line-height: 1.7; }
+.feature .feature-note { font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; }
 
 .flow {
     --gap: 1.6rem;
@@ -608,14 +611,15 @@ section + .freshness,
     gap: 0.3rem;
     min-height: 7.2rem;
     padding: 0.8rem 0.5rem;
+    background: var(--surface);
     border: 1px solid var(--teal-200);
     border-radius: var(--radius-sm);
     text-align: center;
 }
 .flow-node strong { font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.25; }
-.flow-node > span { font-size: 0.78rem; line-height: 1.4; color: var(--sand-400); }
-.flow-node.ai { background: var(--sand-100); border-color: var(--sand-100); color: var(--ink); }
-.flow-node.ai > span { color: var(--ink); }
+.flow-node > span { font-size: 0.78rem; line-height: 1.4; color: var(--ink-muted-2); }
+.flow-node.ai { background: var(--teal-700); border-color: var(--teal-700); color: var(--white); }
+.flow-node.ai > span { color: var(--white); }
 .flow-node .flow-lanes { display: grid; gap: 0.2rem; }
 .flow-lanes span {
     border: 1px solid var(--teal-200);
@@ -623,7 +627,7 @@ section + .freshness,
     font-family: var(--font-mono);
     font-size: 0.68rem;
     line-height: 1.5;
-    color: var(--sand-100);
+    color: var(--ink);
 }
 /* the line between two steps, and a document travelling along it */
 .flow-node + .flow-node::before,
@@ -632,7 +636,7 @@ section + .freshness,
 .flow-node + .flow-node::after {
     right: calc(100% + var(--gap) - 6px); top: calc(50% - 2.5px);
     width: 6px; height: 6px; border-radius: 50%;
-    background: var(--amber-500);
+    background: var(--rust-500);
     animation: travel-x 2.4s ease-in-out infinite;
 }
 @keyframes travel-x { from { transform: none; opacity: 0; } 30%, 70% { opacity: 1; } to { transform: translateX(calc(var(--gap) - 6px)); opacity: 0; } }
@@ -972,16 +976,14 @@ section + .freshness,
 .about-body p { color: var(--ink-muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.2rem; }
 .about-body strong { color: var(--ink); font-weight: 600; }
 /* ---------- Tech stack ---------- */
-/* Six groups on one row on a desktop, so the stack reads as one picture rather
-   than a 4 + 2 with a hole in it. Three, then two, as the screen narrows. */
+/* Four groups on one row on a desktop, two by two as the screen narrows. */
 .stack-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.9rem;
 }
-@media (min-width: 700px)  { .stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1080px) { .stack-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.8rem; } }
-.stack-card { padding: 1.15rem 1rem; }
+@media (min-width: 900px) { .stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stack-card { padding: 1.4rem 1.5rem; }
 .stack-card .card-label {
     font-family: var(--font-mono);
     font-size: 0.7rem;
@@ -1022,7 +1024,7 @@ section + .freshness,
 }
 .process-card { padding-top: 1.2rem; border-top: 2px solid var(--teal-500); }
 .process-card .icon { color: var(--teal-700); margin-bottom: 0.7rem; }
-.process-card :is(h3, h4) { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: -0.01em; word-spacing: 0.08em; }
+.process-card h4 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: -0.01em; word-spacing: 0.08em; }
 .process-card p { color: var(--ink-muted-2); font-size: 0.92rem; line-height: 1.6; }
 /* Each principle carries one piece of evidence, so it reads as a claim
    that can be checked rather than a slogan. */
@@ -1098,7 +1100,6 @@ section + .freshness,
        arrive from LinkedIn; About and Stack are a scroll away. */
     .hero { padding: 6.5rem 0 3.5rem; }
     .nav-links { gap: 0.95rem; }
-    .nav-links li:has(> a[href$="#ai"]),
     .nav-links li:has(> a[href$="#about"]),
     .nav-links li:has(> a[href$="#stack"]) { display: none; }
     .nav-links a { font-size: 0.84rem; }
@@ -1148,7 +1149,7 @@ section + .freshness,
     [data-reveal] { opacity: 1 !important; transform: none !important; }
     .navbar { position: static; }
     .bg-grid, .skip-link { display: none; }
-    .project, .stack-card, .exp-point { break-inside: avoid; }
+    .project, .stack-card, .result { break-inside: avoid; }
 }
 
 /* ---------- Reduced motion ---------- */
